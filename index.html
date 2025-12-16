@@ -35,15 +35,26 @@
   <script type="importmap">
 {
   "imports": {
-    "react/": "https://esm.sh/react@^19.2.3/",
-    "react": "https://esm.sh/react@^19.2.3",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-    "leaflet": "https://esm.sh/leaflet@^1.9.4"
+    "react/": "https://esm.sh/react@18.3.1/",
+    "react": "https://esm.sh/react@18.3.1",
+    "react-dom/": "https://esm.sh/react-dom@18.3.1/",
+    "react-dom": "https://esm.sh/react-dom@18.3.1",
+    "leaflet": "https://esm.sh/leaflet@1.9.4"
   }
 }
 </script>
 </head>
   <body>
     <div id="root"></div>
+    <!-- Error Fallback script if React fails to load -->
+    <script>
+      window.addEventListener('error', function(e) {
+        if (document.getElementById('root').innerHTML === '') {
+           console.error("Global error caught:", e.error);
+           // Optional: Show a simple error message on screen if totally blank
+           // document.body.innerHTML = '<div style="padding:20px;color:red">Application failed to start. See console for details.</div>';
+        }
+      });
+    </script>
   </body>
 </html>
