@@ -1,0 +1,7 @@
+{
+  "name": "Cab Pickup Selector",
+  "description": "A Leaflet-based map interface for selecting cab pickup locations with geolocation support, similar to ride-hailing apps.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
